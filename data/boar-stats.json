@@ -1,8 +1,12 @@
 {
   "feeds": 0,
-  "coffees": 0,
-  "total": 0,
-  "recent_feeders": [],
-  "recent_timestamps": {},
-  "last_updated": null
+  "coffees": 1,
+  "total": 1,
+  "recent_feeders": [
+    "Xunhaoz"
+  ],
+  "recent_timestamps": {
+    "xunhaoz": "2026-12-25T11:30:29Z"
+  },
+  "last_updated": "2026-12-25T11:30:29Z"
 }

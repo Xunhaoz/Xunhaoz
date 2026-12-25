@@ -32,9 +32,9 @@
 <!-- BOAR_FEED_START -->
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/boar-feed-dark.svg?v=0" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/boar-feed-light.svg?v=0" />
-    <img alt="Pixel Boar Lounge · 投餵進度" src="./assets/boar-feed-light.svg?v=0" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/boar-feed-dark.svg?v=1" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/boar-feed-light.svg?v=1" />
+    <img alt="Pixel Boar Lounge · 投餵進度" src="./assets/boar-feed-light.svg?v=1" width="100%" />
   </picture>
 </p>
 <!-- BOAR_FEED_END -->
