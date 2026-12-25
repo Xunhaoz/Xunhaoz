@@ -1,48 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="112" viewBox="0 0 840 112" role="img" aria-label="Pixel Boar Lounge — Lv.1 · Happy Munching, Sweet Potatoes: 0, Coffees: 1">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="98" viewBox="0 0 840 98" role="img" aria-label="Pixel Boar Lounge — Lv.1 · Happy Munching, Sweet Potatoes: 0, Coffees: 1">
   <title>Pixel Boar Lounge · 投餵進度</title>
   <defs>
-    <linearGradient id="bf-d-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1a1a2e"/>
-      <stop offset="100%" stop-color="#141d33"/>
+    <linearGradient id="bf-d-rule" x1="16" y1="0" x2="824" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2b374b" stop-opacity="0"/>
+      <stop offset="6%" stop-color="#2b374b" stop-opacity="1"/>
+      <stop offset="94%" stop-color="#2b374b" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#2b374b" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="bf-d-accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0070f3"/>
-      <stop offset="100%" stop-color="#00c896"/>
+    <linearGradient id="bf-d-prog" gradientUnits="userSpaceOnUse" x1="102" y1="0" x2="718" y2="0">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
     </linearGradient>
-    <linearGradient id="bf-d-prog" gradientUnits="userSpaceOnUse" x1="110" y1="0" x2="716" y2="0">
-      <stop offset="0%" stop-color="#0070f3"/>
-      <stop offset="55%" stop-color="#00a2c7"/>
-      <stop offset="100%" stop-color="#00c896"/>
-    </linearGradient>
-    <radialGradient id="bf-d-glow" cx="7%" cy="50%" r="36%">
-      <stop offset="0%" stop-color="#00c896" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#00c896" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="bf-d-clip">
-      <rect x="0.5" y="0.5" width="839" height="111" rx="12" ry="12"/>
-    </clipPath>
-    <clipPath id="bf-d-topclip">
-      <rect x="0" y="0" width="840" height="112" rx="12.5" ry="12.5"/>
-    </clipPath>
   </defs>
 
-  <!-- Card Surface -->
-  <g clip-path="url(#bf-d-clip)">
-    <rect x="0.5" y="0.5" width="839" height="111" fill="url(#bf-d-bg)"/>
-    <rect x="0.5" y="0.5" width="839" height="111" fill="url(#bf-d-glow)"/>
-  </g>
+  <!-- Frameless Fading Hairlines (Zero Card Box) -->
+  <line x1="16" y1="1" x2="824" y2="1" stroke="url(#bf-d-rule)" stroke-width="1"/>
+  <line x1="16" y1="97" x2="824" y2="97" stroke="url(#bf-d-rule)" stroke-width="1"/>
 
-  <!-- Card Border -->
-  <rect x="0.5" y="0.5" width="839" height="111" rx="12" ry="12" fill="none" stroke="#2a3654" stroke-width="1"/>
-
-  <!-- Top Gradient Accent Bar -->
-  <g clip-path="url(#bf-d-topclip)">
-    <rect x="0" y="0" width="840" height="3.5" fill="url(#bf-d-accent)"/>
-  </g>
-
-  <!-- Left 72x72 Pixel Wild Boar Medallion (exact pixel-boar.svg, zero lightning) -->
-  <rect x="20" y="22" width="72" height="72" rx="12" fill="#11182c" stroke="#263556" stroke-width="1"/>
-  <g id="bf-d-boar" transform="translate(24, 26) scale(0.25)" shape-rendering="crispEdges">
+  <!-- Open-Canvas Pixel Wild Boar (exact pixel-boar.svg, 2x2 crisp integer pixels) -->
+  <g id="bf-d-boar" transform="translate(18, 17) scale(0.25)" shape-rendering="crispEdges">
     <g id="bf-d-pb-outline">
       <rect x="56" y="32" width="16" height="8" fill="#241d1a"/>
       <rect x="104" y="32" width="48" height="8" fill="#241d1a"/>
@@ -263,48 +240,47 @@
     </g>
   </g>
 
-  <!-- Row 1: Title & Level/Mood Pill -->
-  <text x="110" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="-0.15" fill="#f8fafc">Pixel Boar Lounge <tspan font-weight="500" fill="#94a3b8">· 投餵進度</tspan></text>
+  <!-- Row 1: Title & Open Status Indicator -->
+  <text x="102" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="-0.15" fill="#f1f5f9">Pixel Boar Lounge <tspan font-weight="400" fill="#94a3b8">· 投餵進度</tspan></text>
 
-  <g id="bf-d-level-pill">
-    <rect x="655" y="22" width="161" height="22" rx="11" fill="#112c33" stroke="#1e5454" stroke-width="1"/>
-    <circle cx="667.5" cy="33" r="3.2" fill="#00c896"/>
-    <text x="677.0" y="36.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#6ee7b7">Lv.1 · Happy Munching</text>
+  <g id="bf-d-level-status">
+    <circle cx="670" cy="27" r="2.8" fill="#2dd4bf"/>
+    <text x="824" y="31" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#2dd4bf">Lv.1 · Happy Munching</text>
   </g>
 
-  <!-- Row 2: Segmented Progress Bar (5 treats per level) -->
+  <!-- Row 2: Segmented Progress Track (5 treats per level) -->
   <g id="bf-d-progress">
-    <rect x="110.0" y="54.0" width="116.4" height="10.0" rx="5" fill="url(#bf-d-prog)"/>
-    <rect x="232.4" y="54.0" width="116.4" height="10.0" rx="5" fill="#0f172a" stroke="#243456" stroke-width="1"/>
-    <rect x="354.8" y="54.0" width="116.4" height="10.0" rx="5" fill="#0f172a" stroke="#243456" stroke-width="1"/>
-    <rect x="477.2" y="54.0" width="116.4" height="10.0" rx="5" fill="#0f172a" stroke="#243456" stroke-width="1"/>
-    <rect x="599.6" y="54.0" width="116.4" height="10.0" rx="5" fill="#0f172a" stroke="#243456" stroke-width="1"/>
+    <rect x="102.0" y="45.0" width="118.4" height="6.5" rx="3.25" fill="url(#bf-d-prog)"/>
+    <rect x="226.4" y="45.0" width="118.4" height="6.5" rx="3.25" fill="none" stroke="#2b374b" stroke-width="1"/>
+    <rect x="350.8" y="45.0" width="118.4" height="6.5" rx="3.25" fill="none" stroke="#2b374b" stroke-width="1"/>
+    <rect x="475.2" y="45.0" width="118.4" height="6.5" rx="3.25" fill="none" stroke="#2b374b" stroke-width="1"/>
+    <rect x="599.6" y="45.0" width="118.4" height="6.5" rx="3.25" fill="none" stroke="#2b374b" stroke-width="1"/>
   </g>
-  <text x="816" y="63" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#94a3b8">1 / 5 to Lv.2</text>
+  <text x="824" y="52" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#94a3b8">1 / 5 to Lv.2</text>
 
   <!-- Row 3: Minimal Vector Icons, Counters & Latest Friends -->
   <g id="bf-d-stats">
     <!-- Sweet Potato Vector Icon -->
-    <g transform="translate(110, 77)">
+    <g transform="translate(102, 65)">
       <path d="M1.4 13.0 C1.9 9.5 3.8 5.9 6.7 3.8 C9.4 1.9 12.2 1.7 14.5 2.4 C13.9 5.5 12.1 9.0 9.1 11.2 C6.5 13.1 3.7 13.5 1.4 13.0 Z" fill="#f59e0b" stroke="#fbbf24" stroke-width="1.15" stroke-linejoin="round"/>
       <path d="M4.6 10.6 C6.5 9.1 8.8 7.2 11.1 5.0" fill="none" stroke="#fef3c7" stroke-width="1.25" stroke-linecap="round" opacity="0.9"/>
       <circle cx="5.2" cy="7.5" r="0.65" fill="#fef3c7" opacity="0.8"/>
       <circle cx="9.8" cy="8.7" r="0.65" fill="#fef3c7" opacity="0.8"/>
     </g>
-    <text x="132" y="89.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8b9bb4">Sweet Potatoes (地瓜): <tspan font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#f8fafc">0</tspan></text>
+    <text x="124" y="77.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#8b9bb4">Sweet Potatoes (地瓜): <tspan font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#f1f5f9">0</tspan></text>
 
-    <line x1="296" y1="79" x2="296" y2="92" stroke="#2c3b5e" stroke-width="1"/>
+    <line x1="290" y1="67" x2="290" y2="79" stroke="#2b374b" stroke-width="1"/>
 
     <!-- Coffee Cup Vector Icon -->
-    <g transform="translate(312, 77)">
-      <path d="M2.4 6.4 H11.2 V10.8 C11.2 12.7 9.7 14.1 7.8 14.1 H5.8 C3.9 14.1 2.4 12.7 2.4 10.8 Z" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.3" stroke-linejoin="round"/>
+    <g transform="translate(306, 65)">
+      <path d="M2.4 6.4 H11.2 V10.8 C11.2 12.7 9.7 14.1 7.8 14.1 H5.8 C3.9 14.1 2.4 12.7 2.4 10.8 Z" fill="none" stroke="#60a5fa" stroke-width="1.3" stroke-linejoin="round"/>
       <path d="M11.2 7.5 H12.6 C13.7 7.5 14.5 8.3 14.5 9.4 C14.5 10.5 13.7 11.3 12.6 11.3 H11.2" fill="none" stroke="#60a5fa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M5.2 4.5 C5.2 3.4 6.1 3.1 6.1 2.0 M8.3 4.5 C8.3 3.4 9.2 3.1 9.2 2.0" fill="none" stroke="#00c896" stroke-width="1.25" stroke-linecap="round"/>
+      <path d="M5.2 4.5 C5.2 3.4 6.1 3.1 6.1 2.0 M8.3 4.5 C8.3 3.4 9.2 3.1 9.2 2.0" fill="none" stroke="#2dd4bf" stroke-width="1.25" stroke-linecap="round"/>
     </g>
-    <text x="334" y="89.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8b9bb4">Coffees (咖啡): <tspan font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#f8fafc">1</tspan></text>
+    <text x="328" y="77.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#8b9bb4">Coffees (咖啡): <tspan font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#f1f5f9">1</tspan></text>
 
-    <line x1="456" y1="79" x2="456" y2="92" stroke="#2c3b5e" stroke-width="1"/>
+    <line x1="450" y1="67" x2="450" y2="79" stroke="#2b374b" stroke-width="1"/>
 
-    <text x="472" y="89.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8b9bb4">Latest friends: <tspan font-weight="600" fill="#7dd3fc">@Xunhaoz</tspan></text>
+    <text x="466" y="77.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#8b9bb4">Latest friends: <tspan font-weight="600" fill="#93c5fd">@Xunhaoz</tspan></text>
   </g>
 </svg>

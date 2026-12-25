@@ -46,67 +46,51 @@ FONT_MONO = (
 THEMES: dict[str, dict[str, str]] = {
     "dark": {
         "prefix": "bf-d",
-        "bg_start": "#1a1a2e",
-        "bg_end": "#141d33",
-        "border": "#2a3654",
-        "glow_color": "#00c896",
-        "glow_opacity": "0.10",
-        "stage_bg": "#11182c",
-        "stage_border": "#263556",
-        "title": "#f8fafc",
+        "hairline": "#2b374b",
+        "title": "#f1f5f9",
         "subtitle": "#94a3b8",
         "muted": "#8b9bb4",
-        "muted_soft": "#7486a3",
-        "count": "#f8fafc",
-        "divider": "#2c3b5e",
-        "pill_bg": "#112c33",
-        "pill_border": "#1e5454",
-        "pill_dot": "#00c896",
-        "pill_text": "#6ee7b7",
-        "track_bg": "#0f172a",
-        "track_border": "#243456",
-        "prog_start": "#0070f3",
-        "prog_mid": "#00a2c7",
-        "prog_end": "#00c896",
-        "friends_accent": "#7dd3fc",
+        "muted_soft": "#64748b",
+        "count": "#f1f5f9",
+        "divider": "#2b374b",
+        "status_dot": "#2dd4bf",
+        "status_text": "#2dd4bf",
+        "track_bg": "none",
+        "track_border": "#2b374b",
+        "prog_start": "#60a5fa",
+        "prog_mid": "#38bdf8",
+        "prog_end": "#2dd4bf",
+        "friends_accent": "#93c5fd",
         "potato_fill": "#f59e0b",
         "potato_stroke": "#fbbf24",
         "potato_highlight": "#fef3c7",
-        "coffee_fill": "#1e3a5f",
+        "coffee_fill": "none",
         "coffee_stroke": "#60a5fa",
-        "coffee_steam": "#00c896",
+        "coffee_steam": "#2dd4bf",
     },
     "light": {
         "prefix": "bf-l",
-        "bg_start": "#f8f9fa",
-        "bg_end": "#f8f9fa",
-        "border": "#dde4ee",
-        "glow_color": "#0070f3",
-        "glow_opacity": "0.05",
-        "stage_bg": "#ffffff",
-        "stage_border": "#d8e2ef",
-        "title": "#1f2937",
-        "subtitle": "#52606d",
-        "muted": "#52606d",
-        "muted_soft": "#64748b",
+        "hairline": "#cbd5e1",
+        "title": "#111827",
+        "subtitle": "#475569",
+        "muted": "#64748b",
+        "muted_soft": "#94a3b8",
         "count": "#111827",
-        "divider": "#d5dfec",
-        "pill_bg": "#ecfdf5",
-        "pill_border": "#a7f3d0",
-        "pill_dot": "#00a87e",
-        "pill_text": "#047857",
-        "track_bg": "#e6edf6",
-        "track_border": "#d2ddeb",
-        "prog_start": "#0070f3",
-        "prog_mid": "#0099be",
-        "prog_end": "#00c896",
-        "friends_accent": "#005cc5",
+        "divider": "#cbd5e1",
+        "status_dot": "#009975",
+        "status_text": "#009975",
+        "track_bg": "none",
+        "track_border": "#cbd5e1",
+        "prog_start": "#0066e0",
+        "prog_mid": "#0088b8",
+        "prog_end": "#009975",
+        "friends_accent": "#0066e0",
         "potato_fill": "#ea580c",
         "potato_stroke": "#c2410c",
         "potato_highlight": "#ffedd5",
-        "coffee_fill": "#e8f2ff",
-        "coffee_stroke": "#0070f3",
-        "coffee_steam": "#00a87e",
+        "coffee_fill": "none",
+        "coffee_stroke": "#0066e0",
+        "coffee_steam": "#009975",
     },
 }
 
@@ -287,7 +271,7 @@ def render_svg(
     stats: dict[str, Any],
     boar_layers: list[tuple[str, list[dict[str, str]]]],
 ) -> str:
-    """Build crisp self-contained SVG markup for dark or light theme."""
+    """Build crisp frameless transparent-canvas SVG markup for dark or light theme."""
     t = THEMES[theme_name]
     p = t["prefix"]
 
@@ -299,19 +283,15 @@ def render_svg(
     level, progress, mood = compute_level_and_mood(total)
     next_level = level + 1
 
-    pill_text = f"Lv.{level} · {mood}"
-    pill_text_esc = html.escape(pill_text, quote=True)
-    # Balanced width for 11.5px sans-serif + status dot + symmetrical padding
-    pill_w = max(146, int(round(len(pill_text) * 6.05 + 34)))
-    pill_x = 816 - pill_w
-    pill_dot_cx = pill_x + 12.5
-    pill_text_x = pill_x + 22.0
+    status_text = f"Lv.{level} · {mood}"
+    status_text_esc = html.escape(status_text, quote=True)
+    status_dot_cx = 824 - int(round(len(status_text) * 6.75 + 12))
 
-    # Segmented progress bar: 5 crisp rounded slots across x=110..716 (606px)
-    bar_x = 110.0
-    bar_y = 54.0
-    bar_w = 606.0
-    bar_h = 10.0
+    # Sleek frameless segmented progress bar: 5 slots across x=102..718 (616px)
+    bar_x = 102.0
+    bar_y = 45.0
+    bar_w = 616.0
+    bar_h = 6.5
     seg_gap = 6.0
     seg_w = (bar_w - seg_gap * (TREATS_PER_LEVEL - 1)) / TREATS_PER_LEVEL
 
@@ -321,12 +301,12 @@ def render_svg(
         if idx < progress:
             segment_lines.append(
                 f'    <rect x="{sx:.1f}" y="{bar_y:.1f}" width="{seg_w:.1f}" '
-                f'height="{bar_h:.1f}" rx="5" fill="url(#{p}-prog)"/>'
+                f'height="{bar_h:.1f}" rx="3.25" fill="url(#{p}-prog)"/>'
             )
         else:
             segment_lines.append(
                 f'    <rect x="{sx:.1f}" y="{bar_y:.1f}" width="{seg_w:.1f}" '
-                f'height="{bar_h:.1f}" rx="5" fill="{t["track_bg"]}" '
+                f'height="{bar_h:.1f}" rx="3.25" fill="{t["track_bg"]}" '
                 f'stroke="{t["track_border"]}" stroke-width="1"/>'
             )
 
@@ -337,30 +317,29 @@ def render_svg(
     # Dynamic Row 3 layout so counts of any digit length stay evenly spaced
     feeds_str = str(feeds)
     coffees_str = str(coffees)
-    div1_x = max(296, int(132 + 140 + len(feeds_str) * 7.5 + 16))
+    div1_x = max(290, int(124 + 140 + len(feeds_str) * 7.5 + 16))
     coffee_icon_x = div1_x + 16
     coffee_text_x = coffee_icon_x + 22
-    div2_x = max(456, int(coffee_text_x + 98 + len(coffees_str) * 7.5 + 16))
+    div2_x = max(450, int(coffee_text_x + 98 + len(coffees_str) * 7.5 + 16))
     friends_x = div2_x + 16
 
     friends_raw = format_friends_text(recent_feeders, max_chars=28)
     if friends_raw:
         friends_esc = html.escape(friends_raw, quote=True)
         friends_markup = (
-            f'<text x="{friends_x}" y="89.5" font-family="{FONT_SANS}" '
-            f'font-size="12" font-weight="400" fill="{t["muted"]}">'
+            f'<text x="{friends_x}" y="77.5" font-family="{FONT_SANS}" '
+            f'font-size="11.5" font-weight="400" fill="{t["muted"]}">'
             f'Latest friends: <tspan font-weight="600" '
             f'fill="{t["friends_accent"]}">{friends_esc}</tspan></text>'
         )
     else:
         friends_markup = (
-            f'<text x="{friends_x}" y="89.5" font-family="{FONT_SANS}" '
-            f'font-size="12" font-weight="400" fill="{t["muted_soft"]}">'
+            f'<text x="{friends_x}" y="77.5" font-family="{FONT_SANS}" '
+            f'font-size="11.5" font-weight="400" fill="{t["muted_soft"]}">'
             f"Be the first to feed the boar via Issue!</text>"
         )
 
     # Render exact pixel wild boar scaled 0.25x (2x2 crisp integer pixels)
-    # centered inside the 72x72 medallion at x=20..92, y=22..94
     boar_svg_lines: list[str] = []
     for layer_id, rects in boar_layers:
         safe_layer = html.escape(f"{p}-{layer_id}", quote=True)
@@ -376,100 +355,72 @@ def render_svg(
         boar_svg_lines.append("    </g>")
 
     aria_label = html.escape(
-        f"Pixel Boar Lounge — {pill_text}, Sweet Potatoes: {feeds}, "
+        f"Pixel Boar Lounge — {status_text}, Sweet Potatoes: {feeds}, "
         f"Coffees: {coffees}",
         quote=True,
     )
 
-    bg_def = (
-        f'    <linearGradient id="{p}-bg" x1="0%" y1="0%" x2="100%" y2="100%">\n'
-        f'      <stop offset="0%" stop-color="{t["bg_start"]}"/>\n'
-        f'      <stop offset="100%" stop-color="{t["bg_end"]}"/>\n'
-        f"    </linearGradient>"
-    )
-
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="112" viewBox="0 0 840 112" role="img" aria-label="{aria_label}">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="98" viewBox="0 0 840 98" role="img" aria-label="{aria_label}">
   <title>Pixel Boar Lounge · 投餵進度</title>
   <defs>
-{bg_def}
-    <linearGradient id="{p}-accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0070f3"/>
-      <stop offset="100%" stop-color="#00c896"/>
+    <linearGradient id="{p}-rule" x1="16" y1="0" x2="824" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t["hairline"]}" stop-opacity="0"/>
+      <stop offset="6%" stop-color="{t["hairline"]}" stop-opacity="1"/>
+      <stop offset="94%" stop-color="{t["hairline"]}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="{t["hairline"]}" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="{p}-prog" gradientUnits="userSpaceOnUse" x1="110" y1="0" x2="716" y2="0">
+    <linearGradient id="{p}-prog" gradientUnits="userSpaceOnUse" x1="102" y1="0" x2="718" y2="0">
       <stop offset="0%" stop-color="{t["prog_start"]}"/>
       <stop offset="55%" stop-color="{t["prog_mid"]}"/>
       <stop offset="100%" stop-color="{t["prog_end"]}"/>
     </linearGradient>
-    <radialGradient id="{p}-glow" cx="7%" cy="50%" r="36%">
-      <stop offset="0%" stop-color="{t["glow_color"]}" stop-opacity="{t["glow_opacity"]}"/>
-      <stop offset="100%" stop-color="{t["glow_color"]}" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="{p}-clip">
-      <rect x="0.5" y="0.5" width="839" height="111" rx="12" ry="12"/>
-    </clipPath>
-    <clipPath id="{p}-topclip">
-      <rect x="0" y="0" width="840" height="112" rx="12.5" ry="12.5"/>
-    </clipPath>
   </defs>
 
-  <!-- Card Surface -->
-  <g clip-path="url(#{p}-clip)">
-    <rect x="0.5" y="0.5" width="839" height="111" fill="url(#{p}-bg)"/>
-    <rect x="0.5" y="0.5" width="839" height="111" fill="url(#{p}-glow)"/>
-  </g>
+  <!-- Frameless Fading Hairlines (Zero Card Box) -->
+  <line x1="16" y1="1" x2="824" y2="1" stroke="url(#{p}-rule)" stroke-width="1"/>
+  <line x1="16" y1="97" x2="824" y2="97" stroke="url(#{p}-rule)" stroke-width="1"/>
 
-  <!-- Card Border -->
-  <rect x="0.5" y="0.5" width="839" height="111" rx="12" ry="12" fill="none" stroke="{t["border"]}" stroke-width="1"/>
-
-  <!-- Top Gradient Accent Bar -->
-  <g clip-path="url(#{p}-topclip)">
-    <rect x="0" y="0" width="840" height="3.5" fill="url(#{p}-accent)"/>
-  </g>
-
-  <!-- Left 72x72 Pixel Wild Boar Medallion (exact pixel-boar.svg, zero lightning) -->
-  <rect x="20" y="22" width="72" height="72" rx="12" fill="{t["stage_bg"]}" stroke="{t["stage_border"]}" stroke-width="1"/>
-  <g id="{p}-boar" transform="translate(24, 26) scale(0.25)" shape-rendering="crispEdges">
+  <!-- Open-Canvas Pixel Wild Boar (exact pixel-boar.svg, 2x2 crisp integer pixels) -->
+  <g id="{p}-boar" transform="translate(18, 17) scale(0.25)" shape-rendering="crispEdges">
 {chr(10).join(boar_svg_lines)}
   </g>
 
-  <!-- Row 1: Title & Level/Mood Pill -->
-  <text x="110" y="38" font-family="{FONT_SANS}" font-size="15.5" font-weight="700" letter-spacing="-0.15" fill="{t["title"]}">Pixel Boar Lounge <tspan font-weight="500" fill="{t["subtitle"]}">· 投餵進度</tspan></text>
+  <!-- Row 1: Title & Open Status Indicator -->
+  <text x="102" y="31" font-family="{FONT_SANS}" font-size="14" font-weight="700" letter-spacing="-0.15" fill="{t["title"]}">Pixel Boar Lounge <tspan font-weight="400" fill="{t["subtitle"]}">· 投餵進度</tspan></text>
 
-  <g id="{p}-level-pill">
-    <rect x="{pill_x}" y="22" width="{pill_w}" height="22" rx="11" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>
-    <circle cx="{pill_dot_cx}" cy="33" r="3.2" fill="{t["pill_dot"]}"/>
-    <text x="{pill_text_x}" y="36.8" font-family="{FONT_SANS}" font-size="11.5" font-weight="600" fill="{t["pill_text"]}">{pill_text_esc}</text>
+  <g id="{p}-level-status">
+    <circle cx="{status_dot_cx}" cy="27" r="2.8" fill="{t["status_dot"]}"/>
+    <text x="824" y="31" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{t["status_text"]}">{status_text_esc}</text>
   </g>
 
-  <!-- Row 2: Segmented Progress Bar (5 treats per level) -->
+  <!-- Row 2: Segmented Progress Track (5 treats per level) -->
   <g id="{p}-progress">
 {chr(10).join(segment_lines)}
   </g>
-  <text x="816" y="63" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" fill="{t["subtitle"]}">{progress_label_esc}</text>
+  <text x="824" y="52" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="500" fill="{t["subtitle"]}">{progress_label_esc}</text>
 
   <!-- Row 3: Minimal Vector Icons, Counters & Latest Friends -->
   <g id="{p}-stats">
     <!-- Sweet Potato Vector Icon -->
-    <g transform="translate(110, 77)">
+    <g transform="translate(102, 65)">
       <path d="M1.4 13.0 C1.9 9.5 3.8 5.9 6.7 3.8 C9.4 1.9 12.2 1.7 14.5 2.4 C13.9 5.5 12.1 9.0 9.1 11.2 C6.5 13.1 3.7 13.5 1.4 13.0 Z" fill="{t["potato_fill"]}" stroke="{t["potato_stroke"]}" stroke-width="1.15" stroke-linejoin="round"/>
       <path d="M4.6 10.6 C6.5 9.1 8.8 7.2 11.1 5.0" fill="none" stroke="{t["potato_highlight"]}" stroke-width="1.25" stroke-linecap="round" opacity="0.9"/>
       <circle cx="5.2" cy="7.5" r="0.65" fill="{t["potato_highlight"]}" opacity="0.8"/>
       <circle cx="9.8" cy="8.7" r="0.65" fill="{t["potato_highlight"]}" opacity="0.8"/>
     </g>
-    <text x="132" y="89.5" font-family="{FONT_SANS}" font-size="12" font-weight="400" fill="{t["muted"]}">Sweet Potatoes (地瓜): <tspan font-family="{FONT_MONO}" font-weight="700" fill="{t["count"]}">{html.escape(feeds_str, quote=True)}</tspan></text>
+    <text x="124" y="77.5" font-family="{FONT_SANS}" font-size="11.5" font-weight="400" fill="{t["muted"]}">Sweet Potatoes (地瓜): <tspan font-family="{FONT_MONO}" font-weight="700" fill="{t["count"]}">{html.escape(feeds_str, quote=True)}</tspan></text>
 
-    <line x1="{div1_x}" y1="79" x2="{div1_x}" y2="92" stroke="{t["divider"]}" stroke-width="1"/>
+    <line x1="{div1_x}" y1="67" x2="{div1_x}" y2="79" stroke="{t["divider"]}" stroke-width="1"/>
 
     <!-- Coffee Cup Vector Icon -->
-    <g transform="translate({coffee_icon_x}, 77)">
+    <g transform="translate({coffee_icon_x}, 65)">
       <path d="M2.4 6.4 H11.2 V10.8 C11.2 12.7 9.7 14.1 7.8 14.1 H5.8 C3.9 14.1 2.4 12.7 2.4 10.8 Z" fill="{t["coffee_fill"]}" stroke="{t["coffee_stroke"]}" stroke-width="1.3" stroke-linejoin="round"/>
       <path d="M11.2 7.5 H12.6 C13.7 7.5 14.5 8.3 14.5 9.4 C14.5 10.5 13.7 11.3 12.6 11.3 H11.2" fill="none" stroke="{t["coffee_stroke"]}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M5.2 4.5 C5.2 3.4 6.1 3.1 6.1 2.0 M8.3 4.5 C8.3 3.4 9.2 3.1 9.2 2.0" fill="none" stroke="{t["coffee_steam"]}" stroke-width="1.25" stroke-linecap="round"/>
     </g>
-    <text x="{coffee_text_x}" y="89.5" font-family="{FONT_SANS}" font-size="12" font-weight="400" fill="{t["muted"]}">Coffees (咖啡): <tspan font-family="{FONT_MONO}" font-weight="700" fill="{t["count"]}">{html.escape(coffees_str, quote=True)}</tspan></text>
+    <text x="{coffee_text_x}" y="77.5" font-family="{FONT_SANS}" font-size="11.5" font-weight="400" fill="{t["muted"]}">Coffees (咖啡): <tspan font-family="{FONT_MONO}" font-weight="700" fill="{t["count"]}">{html.escape(coffees_str, quote=True)}</tspan></text>
 
-    <line x1="{div2_x}" y1="79" x2="{div2_x}" y2="92" stroke="{t["divider"]}" stroke-width="1"/>
+    <line x1="{div2_x}" y1="67" x2="{div2_x}" y2="79" stroke="{t["divider"]}" stroke-width="1"/>
 
     {friends_markup}
   </g>
