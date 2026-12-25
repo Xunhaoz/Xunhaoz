@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 236" width="400" height="236" role="img" aria-labelledby="i2-l-title i2-l-desc">
+  <title id="i2-l-title">02 Machine Learning and Deep Learning</title>
+  <desc id="i2-l-desc">Four-layer neural network graph paired with a gradient descent loss convergence curve.</desc>
+  <defs>
+    <linearGradient id="i2-l-rule" x1="8" y1="0" x2="392" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0"/>
+      <stop offset="8%" stop-color="#cbd5e1" stop-opacity="1"/>
+      <stop offset="92%" stop-color="#cbd5e1" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="i2-l-loss-fill" x1="0" y1="30" x2="0" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0066e0" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0066e0" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .q-idx {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .q-title {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+    }
+    .q-zh {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .q-meta {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-size: 11px;
+      font-weight: 400;
+    }
+    .diag-label {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+    .math-note {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+    .flow-line {
+      stroke-dasharray: 4.5 4;
+      animation: i2-lFlow 1.8s linear infinite;
+    }
+    .synapse-flow {
+      stroke-dasharray: 5 3;
+      animation: i2-lSynapse 2.6s linear infinite;
+    }
+    .soft-pulse {
+      animation: i2-lPulse 3.0s ease-in-out infinite;
+    }
+    @keyframes i2-lFlow {
+      from { stroke-dashoffset: 17; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes i2-lSynapse {
+      from { stroke-dashoffset: 16; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes i2-lPulse {
+      0%, 100% { opacity: 0.26; }
+      50% { opacity: 0.07; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-line, .synapse-flow, .soft-pulse { animation: none; }
+    }
+  </style>
+
+  <!-- Frameless Top Hairline -->
+  <line x1="8" y1="2" x2="392" y2="2" stroke="url(#i2-l-rule)" stroke-width="1.1"/>
+
+  <!-- Open Vector Diagram -->
+  <g id="i2-l-diagram" transform="translate(8, 12)">
+    <g id="i2-l-nn">
+      <line x1="24" y1="38" x2="84" y2="24" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="24" y1="38" x2="84" y2="79" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="24" y1="38" x2="84" y2="106" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="24" y1="65" x2="84" y2="24" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="24" y1="65" x2="84" y2="51" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="24" y1="65" x2="84" y2="106" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="24" y1="92" x2="84" y2="24" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="24" y1="92" x2="84" y2="51" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="24" y1="92" x2="84" y2="106" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="84" y1="24" x2="144" y2="24" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="84" y1="24" x2="144" y2="51" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="84" y1="24" x2="144" y2="79" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="84" y1="24" x2="144" y2="106" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="84" y1="51" x2="144" y2="24" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="84" y1="51" x2="144" y2="79" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="84" y1="51" x2="144" y2="106" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="84" y1="79" x2="144" y2="24" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="84" y1="79" x2="144" y2="106" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="84" y1="106" x2="144" y2="24" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="84" y1="106" x2="144" y2="51" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="84" y1="106" x2="144" y2="79" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="84" y1="106" x2="144" y2="106" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="144" y1="24" x2="200" y2="48" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="144" y1="24" x2="200" y2="82" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="144" y1="51" x2="200" y2="82" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="144" y1="79" x2="200" y2="48" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="144" y1="106" x2="200" y2="48" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="144" y1="106" x2="200" y2="82" stroke="#526071" stroke-width="0.9" stroke-opacity="0.28"/>
+      <line x1="24" y1="38" x2="84" y2="51" stroke="#009975" stroke-width="1.6" stroke-opacity="0.85" class="synapse-flow"/>
+      <line x1="24" y1="65" x2="84" y2="79" stroke="#009975" stroke-width="1.6" stroke-opacity="0.85" class="synapse-flow"/>
+      <line x1="24" y1="92" x2="84" y2="79" stroke="#009975" stroke-width="1.6" stroke-opacity="0.85" class="synapse-flow"/>
+      <line x1="84" y1="51" x2="144" y2="51" stroke="#009975" stroke-width="1.6" stroke-opacity="0.85" class="synapse-flow"/>
+      <line x1="84" y1="79" x2="144" y2="51" stroke="#009975" stroke-width="1.6" stroke-opacity="0.85" class="synapse-flow"/>
+      <line x1="84" y1="79" x2="144" y2="79" stroke="#009975" stroke-width="1.6" stroke-opacity="0.85" class="synapse-flow"/>
+      <line x1="144" y1="51" x2="200" y2="48" stroke="#009975" stroke-width="1.6" stroke-opacity="0.85" class="synapse-flow"/>
+      <line x1="144" y1="79" x2="200" y2="82" stroke="#009975" stroke-width="1.6" stroke-opacity="0.85" class="synapse-flow"/>
+      <circle cx="24" cy="38" r="5.0" fill="#ffffff" stroke="#0066e0" stroke-width="1.8"/>
+      <circle cx="24" cy="65" r="5.0" fill="#ffffff" stroke="#0066e0" stroke-width="1.8"/>
+      <circle cx="24" cy="92" r="5.0" fill="#ffffff" stroke="#0066e0" stroke-width="1.8"/>
+      <circle cx="84" cy="24" r="5.0" fill="#ffffff" stroke="#009975" stroke-width="1.8"/>
+      <circle cx="84" cy="51" r="5.0" fill="#ffffff" stroke="#009975" stroke-width="1.8"/>
+      <circle cx="84" cy="79" r="5.0" fill="#ffffff" stroke="#009975" stroke-width="1.8"/>
+      <circle cx="84" cy="106" r="5.0" fill="#ffffff" stroke="#009975" stroke-width="1.8"/>
+      <circle cx="144" cy="24" r="5.0" fill="#ffffff" stroke="#009975" stroke-width="1.8"/>
+      <circle cx="144" cy="51" r="5.0" fill="#ffffff" stroke="#009975" stroke-width="1.8"/>
+      <circle cx="144" cy="79" r="5.0" fill="#ffffff" stroke="#009975" stroke-width="1.8"/>
+      <circle cx="144" cy="106" r="5.0" fill="#ffffff" stroke="#009975" stroke-width="1.8"/>
+      <circle cx="200" cy="48" r="5.0" fill="#ffffff" stroke="#0066e0" stroke-width="1.8"/>
+      <circle cx="200" cy="82" r="5.0" fill="#ffffff" stroke="#0066e0" stroke-width="1.8"/>
+      <text x="24" y="125" text-anchor="middle" class="diag-label" fill="#7b8a9e">x</text>
+      <text x="84" y="125" text-anchor="middle" class="diag-label" fill="#7b8a9e">h₁</text>
+      <text x="144" y="125" text-anchor="middle" class="diag-label" fill="#7b8a9e">h₂</text>
+      <text x="200" y="125" text-anchor="middle" class="diag-label" fill="#7b8a9e">ŷ</text>
+    </g>
+
+    <g id="i2-l-loss">
+      <text x="376" y="18" text-anchor="end" class="math-note" fill="#526071">θ ← θ − η∇L(θ)</text>
+      <line x1="246" y1="28" x2="246" y2="108" stroke="#cbd5e1" stroke-width="1.25"/>
+      <line x1="246" y1="108" x2="376" y2="108" stroke="#cbd5e1" stroke-width="1.25"/>
+      <line x1="246" y1="56" x2="376" y2="56" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2.5 4"/>
+      <line x1="246" y1="82" x2="376" y2="82" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2.5 4"/>
+      <path d="M 248.0,108.0 L 248.0,34.0 L 251.9,41.6 L 255.8,48.4 L 259.6,54.1 L 263.5,59.0 L 267.4,63.2 L 271.2,66.7 L 275.1,69.8 L 279.0,72.5 L 282.9,75.1 L 286.8,77.6 L 290.6,79.9 L 294.5,82.2 L 298.4,84.5 L 302.2,86.5 L 306.1,88.4 L 310.0,90.0 L 313.9,91.4 L 317.8,92.5 L 321.6,93.5 L 325.5,94.2 L 329.4,94.8 L 333.2,95.3 L 337.1,95.9 L 341.0,96.4 L 344.9,96.9 L 348.8,97.4 L 352.6,97.9 L 356.5,98.4 L 360.4,98.9 L 364.2,99.3 L 368.1,99.7 L 372.0,100.0 L 372.0,108.0 Z" fill="url(#i2-l-loss-fill)"/>
+      <path d="M 248.0,34.0 L 251.9,41.6 L 255.8,48.4 L 259.6,54.1 L 263.5,59.0 L 267.4,63.2 L 271.2,66.7 L 275.1,69.8 L 279.0,72.5 L 282.9,75.1 L 286.8,77.6 L 290.6,79.9 L 294.5,82.2 L 298.4,84.5 L 302.2,86.5 L 306.1,88.4 L 310.0,90.0 L 313.9,91.4 L 317.8,92.5 L 321.6,93.5 L 325.5,94.2 L 329.4,94.8 L 333.2,95.3 L 337.1,95.9 L 341.0,96.4 L 344.9,96.9 L 348.8,97.4 L 352.6,97.9 L 356.5,98.4 L 360.4,98.9 L 364.2,99.3 L 368.1,99.7 L 372.0,100.0" fill="none" stroke="#0066e0" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="248.0" cy="34.0" r="2.8" fill="#ffffff" stroke="#0066e0" stroke-width="1.5"/>
+      <circle cx="267.4" cy="63.2" r="2.8" fill="#ffffff" stroke="#0066e0" stroke-width="1.5"/>
+      <circle cx="290.6" cy="79.9" r="2.8" fill="#ffffff" stroke="#0066e0" stroke-width="1.5"/>
+      <circle cx="321.6" cy="93.5" r="2.8" fill="#ffffff" stroke="#0066e0" stroke-width="1.5"/>
+      <circle cx="372.0" cy="100.0" r="7.5" fill="#009975" opacity="0.22" class="soft-pulse"/>
+      <circle cx="372.0" cy="100.0" r="3.6" fill="#009975"/>
+      <text x="246" y="125" class="diag-label" fill="#7b8a9e">L(θ)</text>
+      <text x="376" y="125" text-anchor="end" class="diag-label" fill="#7b8a9e">epoch</text>
+    </g>
+  </g>
+
+  <!-- Editorial Labels (Large, Mobile-Readable) -->
+  <text x="10" y="168" class="q-idx" fill="#009975">02</text>
+  <text x="36" y="168" class="q-title" fill="#111827">Machine Learning &amp; Deep Learning</text>
+  <text x="36" y="193" class="q-zh" fill="#334155">機器學習 · 深度學習與表徵建模</text>
+  <text x="36" y="216" class="q-meta" fill="#526071">Neural Nets · Optimization · Inference</text>
+</svg>

@@ -4,7 +4,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img alt="Xunhaoz · 張勛皓 — Systems, ML &amp; DL, Quantitative Finance &amp; Econometrics, Quantum Computing" src="./assets/hero-light.svg" width="100%" />
+    <img alt="Xunhaoz · 張勛皓 — Systems, ML &amp; DL, Quantitative Finance &amp; Econometrics, Quantum Computing" src="./assets/hero-light.svg" width="640" />
   </picture>
 </p>
 
@@ -18,13 +18,9 @@
 
 <br />
 
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/interests-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/interests-light.svg" />
-    <img alt="Fields &amp; Crafts — Full-Stack Self-Hosting, System Design, Machine Learning, Deep Learning, Finance, Econometrics, Time Series Analysis, Quantum Computing" src="./assets/interests-light.svg" width="100%" />
-  </picture>
-</p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/interest-01-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/interest-01-light.svg" /><img alt="01 Full-Stack Self-Hosting &amp; System Design" src="./assets/interest-01-light.svg" width="400" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/interest-02-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/interest-02-light.svg" /><img alt="02 Machine Learning &amp; Deep Learning" src="./assets/interest-02-light.svg" width="400" /></picture></p>
+
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/interest-03-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/interest-03-light.svg" /><img alt="03 Finance, Econometrics &amp; Time Series" src="./assets/interest-03-light.svg" width="400" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/interest-04-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/interest-04-light.svg" /><img alt="04 Quantum Computing" src="./assets/interest-04-light.svg" width="400" /></picture></p>
 
 <br />
 
@@ -33,7 +29,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/boar-feed-dark.svg?v=1" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/boar-feed-light.svg?v=1" />
-    <img alt="Pixel Boar Lounge · 投餵進度" src="./assets/boar-feed-light.svg?v=1" width="100%" />
+    <img alt="Pixel Boar Lounge · 投餵進度" src="./assets/boar-feed-light.svg?v=1" width="640" />
   </picture>
 </p>
 <!-- BOAR_FEED_END -->

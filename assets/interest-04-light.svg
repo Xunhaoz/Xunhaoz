@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 236" width="400" height="236" role="img" aria-labelledby="i4-l-title i4-l-desc">
+  <title id="i4-l-title">04 Quantum Computing</title>
+  <desc id="i4-l-desc">Bloch sphere quantum state vector paired with a two-qubit Bell state quantum circuit.</desc>
+  <defs>
+    <linearGradient id="i4-l-rule" x1="8" y1="0" x2="392" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0"/>
+      <stop offset="8%" stop-color="#cbd5e1" stop-opacity="1"/>
+      <stop offset="92%" stop-color="#cbd5e1" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="i4-l-bloch-aura" cx="74" cy="66" r="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5b5ce6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#5b5ce6" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="i4-l-arr-v" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 6.5 4 L 1 6.5" fill="none" stroke="#5b5ce6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    .q-idx {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .q-title {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+    }
+    .q-zh {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .q-meta {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-size: 11px;
+      font-weight: 400;
+    }
+    .diag-label {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+    .math-note {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+    .flow-line {
+      stroke-dasharray: 4.5 4;
+      animation: i4-lFlow 1.8s linear infinite;
+    }
+    .synapse-flow {
+      stroke-dasharray: 5 3;
+      animation: i4-lSynapse 2.6s linear infinite;
+    }
+    .soft-pulse {
+      animation: i4-lPulse 3.0s ease-in-out infinite;
+    }
+    @keyframes i4-lFlow {
+      from { stroke-dashoffset: 17; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes i4-lSynapse {
+      from { stroke-dashoffset: 16; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes i4-lPulse {
+      0%, 100% { opacity: 0.26; }
+      50% { opacity: 0.07; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-line, .synapse-flow, .soft-pulse { animation: none; }
+    }
+  </style>
+
+  <!-- Frameless Top Hairline -->
+  <line x1="8" y1="2" x2="392" y2="2" stroke="url(#i4-l-rule)" stroke-width="1.1"/>
+
+  <!-- Open Vector Diagram -->
+  <g id="i4-l-diagram" transform="translate(8, 12)">
+    <!-- Left: 3D Wireframe Bloch Sphere -->
+    <g id="i4-l-bloch">
+      <circle cx="74" cy="66" r="40" fill="url(#i4-l-bloch-aura)"/>
+      <circle cx="74" cy="66" r="40" fill="none" stroke="#334155" stroke-width="1.45" stroke-opacity="0.78"/>
+      <path d="M 34 66 A 40 13 0 0 1 114 66" fill="none" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="3 3"/>
+      <path d="M 34 66 A 40 13 0 0 0 114 66" fill="none" stroke="#526071" stroke-width="1.15" stroke-opacity="0.80"/>
+      <ellipse cx="74" cy="66" rx="15.5" ry="40" fill="none" stroke="#cbd5e1" stroke-width="0.95" stroke-dasharray="2.5 3" stroke-opacity="0.72"/>
+      <line x1="74" y1="20" x2="74" y2="112" stroke="#cbd5e1" stroke-width="1.1"/>
+      <line x1="30" y1="66" x2="118" y2="66" stroke="#cbd5e1" stroke-width="1.1"/>
+      <line x1="74" y1="66" x2="50" y2="85" stroke="#cbd5e1" stroke-width="1.1"/>
+      <text x="74" y="15" text-anchor="middle" class="diag-label" fill="#526071">|0⟩</text>
+      <text x="74" y="125" text-anchor="middle" class="diag-label" fill="#526071">|1⟩</text>
+      <line x1="74" y1="66" x2="99" y2="41" stroke="#5b5ce6" stroke-width="2.1" stroke-linecap="round" marker-end="url(#i4-l-arr-v)"/>
+      <circle cx="102" cy="38" r="7" fill="#5b5ce6" opacity="0.25" class="soft-pulse"/>
+      <circle cx="102" cy="38" r="3.3" fill="#5b5ce6"/>
+      <text x="113" y="36" class="math-note" fill="#5b5ce6">|ψ⟩</text>
+    </g>
+
+    <!-- Right: 2-Qubit Bell State Circuit -->
+    <g id="i4-l-circuit">
+      <text x="156" y="51" class="math-note" fill="#526071">|0⟩</text>
+      <line x1="182" y1="47" x2="210" y2="47" stroke="#334155" stroke-width="1.5"/>
+      <line x1="242" y1="47" x2="368" y2="47" stroke="#334155" stroke-width="1.5"/>
+
+      <rect x="210" y="31" width="32" height="32" rx="4" fill="#ffffff" stroke="#5b5ce6" stroke-width="1.75"/>
+      <text x="226" y="51.5" text-anchor="middle" class="math-note" fill="#5b5ce6">H</text>
+
+      <text x="156" y="91" class="math-note" fill="#526071">|0⟩</text>
+      <line x1="182" y1="87" x2="368" y2="87" stroke="#334155" stroke-width="1.5"/>
+
+      <!-- CNOT Entanglement -->
+      <line x1="290" y1="47" x2="290" y2="97" stroke="#0066e0" stroke-width="1.75"/>
+      <circle cx="290" cy="47" r="4.8" fill="#0066e0"/>
+      <circle cx="290" cy="87" r="10" fill="#ffffff" stroke="#0066e0" stroke-width="1.75"/>
+      <line x1="280" y1="87" x2="300" y2="87" stroke="#0066e0" stroke-width="1.65"/>
+      <line x1="290" y1="77" x2="290" y2="97" stroke="#0066e0" stroke-width="1.65"/>
+
+      <!-- Output Entanglement Correlation -->
+      <circle cx="344" cy="47" r="3.0" fill="#009975"/>
+      <circle cx="344" cy="87" r="3.0" fill="#009975"/>
+      <line x1="344" y1="50" x2="344" y2="84" stroke="#009975" stroke-width="1.3" stroke-dasharray="2.5 3" opacity="0.8"/>
+
+      <text x="270" y="123" text-anchor="middle" class="math-note" fill="#526071">|Φ⁺⟩ = (|00⟩ + |11⟩) / √2</text>
+    </g>
+  </g>
+
+  <!-- Editorial Labels (Large, Mobile-Readable) -->
+  <text x="10" y="168" class="q-idx" fill="#5b5ce6">04</text>
+  <text x="36" y="168" class="q-title" fill="#111827">Quantum Computing</text>
+  <text x="36" y="193" class="q-zh" fill="#334155">量子計算 · 量子電路與演算法探索</text>
+  <text x="36" y="216" class="q-meta" fill="#526071">Qubits · Superposition · Entanglement</text>
+</svg>

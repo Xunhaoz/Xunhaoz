@@ -271,7 +271,7 @@ def render_svg(
     stats: dict[str, Any],
     boar_layers: list[tuple[str, list[dict[str, str]]]],
 ) -> str:
-    """Build crisp frameless transparent-canvas SVG markup for dark or light theme."""
+    """Build crisp frameless mobile-readable SVG markup (520x110) for dark or light theme."""
     t = THEMES[theme_name]
     p = t["prefix"]
 
@@ -285,13 +285,13 @@ def render_svg(
 
     status_text = f"Lv.{level} · {mood}"
     status_text_esc = html.escape(status_text, quote=True)
-    status_dot_cx = 824 - int(round(len(status_text) * 6.75 + 12))
+    status_dot_cx = 512 - int(round(len(status_text) * 7.5 + 12))
 
-    # Sleek frameless segmented progress bar: 5 slots across x=102..718 (616px)
-    bar_x = 102.0
-    bar_y = 45.0
-    bar_w = 616.0
-    bar_h = 6.5
+    # Sleek frameless segmented progress bar: 5 slots across x=92..410 (318px)
+    bar_x = 92.0
+    bar_y = 50.0
+    bar_w = 318.0
+    bar_h = 8.0
     seg_gap = 6.0
     seg_w = (bar_w - seg_gap * (TREATS_PER_LEVEL - 1)) / TREATS_PER_LEVEL
 
@@ -301,45 +301,45 @@ def render_svg(
         if idx < progress:
             segment_lines.append(
                 f'    <rect x="{sx:.1f}" y="{bar_y:.1f}" width="{seg_w:.1f}" '
-                f'height="{bar_h:.1f}" rx="3.25" fill="url(#{p}-prog)"/>'
+                f'height="{bar_h:.1f}" rx="4" fill="url(#{p}-prog)"/>'
             )
         else:
             segment_lines.append(
                 f'    <rect x="{sx:.1f}" y="{bar_y:.1f}" width="{seg_w:.1f}" '
-                f'height="{bar_h:.1f}" rx="3.25" fill="{t["track_bg"]}" '
-                f'stroke="{t["track_border"]}" stroke-width="1"/>'
+                f'height="{bar_h:.1f}" rx="4" fill="{t["track_bg"]}" '
+                f'stroke="{t["track_border"]}" stroke-width="1.2"/>'
             )
 
     progress_label_esc = html.escape(
         f"{progress} / {TREATS_PER_LEVEL} to Lv.{next_level}", quote=True
     )
 
-    # Dynamic Row 3 layout so counts of any digit length stay evenly spaced
+    # Compact mobile-readable Row 3 layout
     feeds_str = str(feeds)
     coffees_str = str(coffees)
-    div1_x = max(290, int(124 + 140 + len(feeds_str) * 7.5 + 16))
-    coffee_icon_x = div1_x + 16
+    div1_x = max(188, int(114 + 54 + len(feeds_str) * 8.5 + 16))
+    coffee_icon_x = div1_x + 14
     coffee_text_x = coffee_icon_x + 22
-    div2_x = max(450, int(coffee_text_x + 98 + len(coffees_str) * 7.5 + 16))
-    friends_x = div2_x + 16
+    div2_x = max(296, int(coffee_text_x + 54 + len(coffees_str) * 8.5 + 16))
+    friends_x = div2_x + 14
 
-    friends_raw = format_friends_text(recent_feeders, max_chars=28)
+    friends_raw = format_friends_text(recent_feeders, max_chars=20)
     if friends_raw:
         friends_esc = html.escape(friends_raw, quote=True)
         friends_markup = (
-            f'<text x="{friends_x}" y="77.5" font-family="{FONT_SANS}" '
-            f'font-size="11.5" font-weight="400" fill="{t["muted"]}">'
-            f'Latest friends: <tspan font-weight="600" '
+            f'<text x="{friends_x}" y="87" font-family="{FONT_SANS}" '
+            f'font-size="13" font-weight="400" fill="{t["muted"]}">'
+            f'Latest: <tspan font-weight="600" '
             f'fill="{t["friends_accent"]}">{friends_esc}</tspan></text>'
         )
     else:
         friends_markup = (
-            f'<text x="{friends_x}" y="77.5" font-family="{FONT_SANS}" '
-            f'font-size="11.5" font-weight="400" fill="{t["muted_soft"]}">'
-            f"Be the first to feed the boar via Issue!</text>"
+            f'<text x="{friends_x}" y="87" font-family="{FONT_SANS}" '
+            f'font-size="12.5" font-weight="400" fill="{t["muted_soft"]}">'
+            f"Waiting for treats!</text>"
         )
 
-    # Render exact pixel wild boar scaled 0.25x (2x2 crisp integer pixels)
+    # Render exact pixel wild boar scaled 0.25x (64x64 crisp integer 2x2 pixels)
     boar_svg_lines: list[str] = []
     for layer_id, rects in boar_layers:
         safe_layer = html.escape(f"{p}-{layer_id}", quote=True)
@@ -360,16 +360,16 @@ def render_svg(
         quote=True,
     )
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="98" viewBox="0 0 840 98" role="img" aria-label="{aria_label}">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="520" height="110" viewBox="0 0 520 110" role="img" aria-label="{aria_label}">
   <title>Pixel Boar Lounge · 投餵進度</title>
   <defs>
-    <linearGradient id="{p}-rule" x1="16" y1="0" x2="824" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="{p}-rule" x1="8" y1="0" x2="512" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{t["hairline"]}" stop-opacity="0"/>
-      <stop offset="6%" stop-color="{t["hairline"]}" stop-opacity="1"/>
-      <stop offset="94%" stop-color="{t["hairline"]}" stop-opacity="1"/>
+      <stop offset="8%" stop-color="{t["hairline"]}" stop-opacity="1"/>
+      <stop offset="92%" stop-color="{t["hairline"]}" stop-opacity="1"/>
       <stop offset="100%" stop-color="{t["hairline"]}" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="{p}-prog" gradientUnits="userSpaceOnUse" x1="102" y1="0" x2="718" y2="0">
+    <linearGradient id="{p}-prog" gradientUnits="userSpaceOnUse" x1="92" y1="0" x2="410" y2="0">
       <stop offset="0%" stop-color="{t["prog_start"]}"/>
       <stop offset="55%" stop-color="{t["prog_mid"]}"/>
       <stop offset="100%" stop-color="{t["prog_end"]}"/>
@@ -377,50 +377,50 @@ def render_svg(
   </defs>
 
   <!-- Frameless Fading Hairlines (Zero Card Box) -->
-  <line x1="16" y1="1" x2="824" y2="1" stroke="url(#{p}-rule)" stroke-width="1"/>
-  <line x1="16" y1="97" x2="824" y2="97" stroke="url(#{p}-rule)" stroke-width="1"/>
+  <line x1="8" y1="1.5" x2="512" y2="1.5" stroke="url(#{p}-rule)" stroke-width="1.1"/>
+  <line x1="8" y1="108.5" x2="512" y2="108.5" stroke="url(#{p}-rule)" stroke-width="1.1"/>
 
-  <!-- Open-Canvas Pixel Wild Boar (exact pixel-boar.svg, 2x2 crisp integer pixels) -->
-  <g id="{p}-boar" transform="translate(18, 17) scale(0.25)" shape-rendering="crispEdges">
+  <!-- Open-Canvas Pixel Wild Boar -->
+  <g id="{p}-boar" transform="translate(10, 23) scale(0.25)" shape-rendering="crispEdges">
 {chr(10).join(boar_svg_lines)}
   </g>
 
   <!-- Row 1: Title & Open Status Indicator -->
-  <text x="102" y="31" font-family="{FONT_SANS}" font-size="14" font-weight="700" letter-spacing="-0.15" fill="{t["title"]}">Pixel Boar Lounge <tspan font-weight="400" fill="{t["subtitle"]}">· 投餵進度</tspan></text>
+  <text x="92" y="34" font-family="{FONT_SANS}" font-size="16" font-weight="700" letter-spacing="-0.2" fill="{t["title"]}">Pixel Boar Lounge</text>
 
   <g id="{p}-level-status">
-    <circle cx="{status_dot_cx}" cy="27" r="2.8" fill="{t["status_dot"]}"/>
-    <text x="824" y="31" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{t["status_text"]}">{status_text_esc}</text>
+    <circle cx="{status_dot_cx}" cy="29.5" r="3.2" fill="{t["status_dot"]}"/>
+    <text x="512" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="12.5" font-weight="600" fill="{t["status_text"]}">{status_text_esc}</text>
   </g>
 
   <!-- Row 2: Segmented Progress Track (5 treats per level) -->
   <g id="{p}-progress">
 {chr(10).join(segment_lines)}
   </g>
-  <text x="824" y="52" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="500" fill="{t["subtitle"]}">{progress_label_esc}</text>
+  <text x="512" y="58" text-anchor="end" font-family="{FONT_MONO}" font-size="12" font-weight="500" fill="{t["subtitle"]}">{progress_label_esc}</text>
 
   <!-- Row 3: Minimal Vector Icons, Counters & Latest Friends -->
   <g id="{p}-stats">
     <!-- Sweet Potato Vector Icon -->
-    <g transform="translate(102, 65)">
-      <path d="M1.4 13.0 C1.9 9.5 3.8 5.9 6.7 3.8 C9.4 1.9 12.2 1.7 14.5 2.4 C13.9 5.5 12.1 9.0 9.1 11.2 C6.5 13.1 3.7 13.5 1.4 13.0 Z" fill="{t["potato_fill"]}" stroke="{t["potato_stroke"]}" stroke-width="1.15" stroke-linejoin="round"/>
-      <path d="M4.6 10.6 C6.5 9.1 8.8 7.2 11.1 5.0" fill="none" stroke="{t["potato_highlight"]}" stroke-width="1.25" stroke-linecap="round" opacity="0.9"/>
+    <g transform="translate(92, 74)">
+      <path d="M1.4 13.0 C1.9 9.5 3.8 5.9 6.7 3.8 C9.4 1.9 12.2 1.7 14.5 2.4 C13.9 5.5 12.1 9.0 9.1 11.2 C6.5 13.1 3.7 13.5 1.4 13.0 Z" fill="{t["potato_fill"]}" stroke="{t["potato_stroke"]}" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M4.6 10.6 C6.5 9.1 8.8 7.2 11.1 5.0" fill="none" stroke="{t["potato_highlight"]}" stroke-width="1.3" stroke-linecap="round" opacity="0.9"/>
       <circle cx="5.2" cy="7.5" r="0.65" fill="{t["potato_highlight"]}" opacity="0.8"/>
       <circle cx="9.8" cy="8.7" r="0.65" fill="{t["potato_highlight"]}" opacity="0.8"/>
     </g>
-    <text x="124" y="77.5" font-family="{FONT_SANS}" font-size="11.5" font-weight="400" fill="{t["muted"]}">Sweet Potatoes (地瓜): <tspan font-family="{FONT_MONO}" font-weight="700" fill="{t["count"]}">{html.escape(feeds_str, quote=True)}</tspan></text>
+    <text x="114" y="87" font-family="{FONT_SANS}" font-size="13" font-weight="400" fill="{t["muted"]}">地瓜 <tspan font-family="{FONT_MONO}" font-weight="700" fill="{t["count"]}">{html.escape(feeds_str, quote=True)}</tspan></text>
 
-    <line x1="{div1_x}" y1="67" x2="{div1_x}" y2="79" stroke="{t["divider"]}" stroke-width="1"/>
+    <line x1="{div1_x}" y1="76" x2="{div1_x}" y2="89" stroke="{t["divider"]}" stroke-width="1.1"/>
 
     <!-- Coffee Cup Vector Icon -->
-    <g transform="translate({coffee_icon_x}, 65)">
-      <path d="M2.4 6.4 H11.2 V10.8 C11.2 12.7 9.7 14.1 7.8 14.1 H5.8 C3.9 14.1 2.4 12.7 2.4 10.8 Z" fill="{t["coffee_fill"]}" stroke="{t["coffee_stroke"]}" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M11.2 7.5 H12.6 C13.7 7.5 14.5 8.3 14.5 9.4 C14.5 10.5 13.7 11.3 12.6 11.3 H11.2" fill="none" stroke="{t["coffee_stroke"]}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M5.2 4.5 C5.2 3.4 6.1 3.1 6.1 2.0 M8.3 4.5 C8.3 3.4 9.2 3.1 9.2 2.0" fill="none" stroke="{t["coffee_steam"]}" stroke-width="1.25" stroke-linecap="round"/>
+    <g transform="translate({coffee_icon_x}, 74)">
+      <path d="M2.4 6.4 H11.2 V10.8 C11.2 12.7 9.7 14.1 7.8 14.1 H5.8 C3.9 14.1 2.4 12.7 2.4 10.8 Z" fill="{t["coffee_fill"]}" stroke="{t["coffee_stroke"]}" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M11.2 7.5 H12.6 C13.7 7.5 14.5 8.3 14.5 9.4 C14.5 10.5 13.7 11.3 12.6 11.3 H11.2" fill="none" stroke="{t["coffee_stroke"]}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5.2 4.5 C5.2 3.4 6.1 3.1 6.1 2.0 M8.3 4.5 C8.3 3.4 9.2 3.1 9.2 2.0" fill="none" stroke="{t["coffee_steam"]}" stroke-width="1.3" stroke-linecap="round"/>
     </g>
-    <text x="{coffee_text_x}" y="77.5" font-family="{FONT_SANS}" font-size="11.5" font-weight="400" fill="{t["muted"]}">Coffees (咖啡): <tspan font-family="{FONT_MONO}" font-weight="700" fill="{t["count"]}">{html.escape(coffees_str, quote=True)}</tspan></text>
+    <text x="{coffee_text_x}" y="87" font-family="{FONT_SANS}" font-size="13" font-weight="400" fill="{t["muted"]}">咖啡 <tspan font-family="{FONT_MONO}" font-weight="700" fill="{t["count"]}">{html.escape(coffees_str, quote=True)}</tspan></text>
 
-    <line x1="{div2_x}" y1="67" x2="{div2_x}" y2="79" stroke="{t["divider"]}" stroke-width="1"/>
+    <line x1="{div2_x}" y1="76" x2="{div2_x}" y2="89" stroke="{t["divider"]}" stroke-width="1.1"/>
 
     {friends_markup}
   </g>
