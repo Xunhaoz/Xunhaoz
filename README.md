@@ -38,14 +38,6 @@
 </p>
 <!-- BOAR_FEED_END -->
 
-<p>
-  <samp>
-    <a href="https://github.com/Xunhaoz/Xunhaoz/issues/new?title=%5Bfeed%5D+Sweet+Potato+for+the+Boar&amp;body=Just+click+%22Create%22+to+feed+the+Pixel+Wild+Boar+a+roasted+sweet+potato%21+%E9%BB%9E%E6%93%8A%E9%80%81%E5%87%BA%E5%8D%B3%E5%8F%AF%E6%8A%95%E9%A4%B5%E5%B0%8F%E9%87%8E%E8%B1%AC%E4%B8%80%E9%A1%86%E7%83%A4%E5%9C%B0%E7%93%9C%EF%BC%81">[feed] 投餵烤地瓜</a>
-    &nbsp;·&nbsp;
-    <a href="https://github.com/Xunhaoz/Xunhaoz/issues/new?title=%5Bcoffee%5D+Coffee+for+the+Boar&amp;body=Just+click+%22Create%22+to+buy+the+Pixel+Wild+Boar+a+cup+of+coffee%21+%E9%BB%9E%E6%93%8A%E9%80%81%E5%87%BA%E5%8D%B3%E5%8F%AF%E8%AB%8B%E5%B0%8F%E9%87%8E%E8%B1%AC%E5%96%9D%E4%B8%80%E6%9D%AF%E5%92%96%E5%95%A1%EF%BC%81">[coffee] 請喝杯咖啡</a>
-  </samp>
-</p>
-
 <br />
 
 <p>
