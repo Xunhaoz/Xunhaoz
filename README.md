@@ -24,15 +24,15 @@
 
 <br />
 
-<!-- BOAR_FEED_START -->
+<!-- DAILY_SPECIMEN_START -->
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/boar-feed-dark.svg?v=1" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/boar-feed-light.svg?v=1" />
-    <img alt="Pixel Boar Lounge · 投餵進度" src="./assets/boar-feed-light.svg?v=1" width="640" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/daily-specimen-dark.svg?v=20261225" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/daily-specimen-light.svg?v=20261225" />
+    <img alt="Daily Specimen · 每日知識標本" src="./assets/daily-specimen-light.svg?v=20261225" width="640" />
   </picture>
 </p>
-<!-- BOAR_FEED_END -->
+<!-- DAILY_SPECIMEN_END -->
 
 <br />
 
