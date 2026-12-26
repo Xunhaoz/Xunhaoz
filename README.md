@@ -27,9 +27,9 @@
 <!-- DAILY_SPECIMEN_START -->
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/daily-specimen-dark.svg?v=20261225" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/daily-specimen-light.svg?v=20261225" />
-    <img alt="Daily Specimen · 每日知識標本" src="./assets/daily-specimen-light.svg?v=20261225" width="640" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/daily-specimen-dark.svg?v=20261226" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/daily-specimen-light.svg?v=20261226" />
+    <img alt="Daily Specimen · 每日知識標本" src="./assets/daily-specimen-light.svg?v=20261226" width="640" />
   </picture>
 </p>
 <!-- DAILY_SPECIMEN_END -->
