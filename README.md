@@ -4,7 +4,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img alt="Xunhaoz · 張勛皓 — Systems, ML &amp; DL, Quantitative Finance &amp; Econometrics, Quantum Computing" src="./assets/hero-light.svg" width="640" />
+    <img alt="Xunhaoz — Systems, ML &amp; DL, Quantitative Finance &amp; Econometrics, Quantum Computing" src="./assets/hero-light.svg" width="640" />
   </picture>
 </p>
 
@@ -27,9 +27,9 @@
 <!-- DAILY_SPECIMEN_START -->
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/daily-specimen-dark.svg?v=20261227" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/daily-specimen-light.svg?v=20261227" />
-    <img alt="Daily Specimen · 每日知識標本" src="./assets/daily-specimen-light.svg?v=20261227" width="640" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/daily-specimen-dark.svg?v=20261228" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/daily-specimen-light.svg?v=20261228" />
+    <img alt="Daily Specimen — Mathematical &amp; Systems Notebook" src="./assets/daily-specimen-light.svg?v=20261228" width="640" />
   </picture>
 </p>
 <!-- DAILY_SPECIMEN_END -->

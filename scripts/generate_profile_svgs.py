@@ -24,12 +24,11 @@ ASSETS = ROOT / "assets"
 BOAR_SVG = ASSETS / "pixel-boar.svg"
 
 FONT_SANS = (
-    "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', "
-    "'PingFang TC', Helvetica, Arial, sans-serif"
+    "-apple-system, BlinkMacSystemFont, 'Segoe UI', "
+    "Helvetica, Arial, sans-serif"
 )
 FONT_MONO = (
-    "'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, "
-    "'Noto Sans TC', monospace"
+    "'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace"
 )
 
 THEMES: dict[str, dict[str, str]] = {
@@ -148,7 +147,7 @@ def render_hero(theme_name: str, boar_layers: list[tuple[str, list[dict[str, str
     wave_path_2 = "M " + " L ".join(wave_pts_2)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 176" width="520" height="176" role="img" aria-labelledby="{p}-title {p}-desc">
-  <title id="{p}-title">Xunhaoz · 張勛皓 — Systems, ML &amp; DL, Quantitative Finance &amp; Econometrics, Quantum Computing</title>
+  <title id="{p}-title">Xunhaoz — Systems, ML &amp; DL, Quantitative Finance &amp; Econometrics, Quantum Computing</title>
   <desc id="{p}-desc">Minimalist frameless GitHub profile hero with the Pixel Wild Boar mascot and domain overview.</desc>
   <defs>
     <radialGradient id="{p}-boar-glow" cx="76" cy="84" r="68" gradientUnits="userSpaceOnUse">
@@ -175,17 +174,11 @@ def render_hero(theme_name: str, boar_layers: list[tuple[str, list[dict[str, str
       font-weight: 600;
       letter-spacing: 1.4px;
     }}
-    .name-en {{
+    .name {{
       font-family: {FONT_SANS};
-      font-size: 31px;
+      font-size: 33px;
       font-weight: 700;
-      letter-spacing: -0.6px;
-    }}
-    .name-zh {{
-      font-family: {FONT_SANS};
-      font-size: 24px;
-      font-weight: 500;
-      letter-spacing: 0.3px;
+      letter-spacing: -0.7px;
     }}
     .domain-line {{
       font-family: {FONT_SANS};
@@ -273,11 +266,7 @@ def render_hero(theme_name: str, boar_layers: list[tuple[str, list[dict[str, str
     <text x="180" y="31" class="eyebrow" fill="{t['ink_muted']}">XUNHAOZ · TAIPEI</text>
 
     <!-- Name -->
-    <text x="164" y="69">
-      <tspan class="name-en" fill="{t['ink']}">Xunhaoz</tspan>
-      <tspan dx="6" class="name-zh" fill="{t['hairline']}">/</tspan>
-      <tspan dx="6" class="name-zh" fill="{t['ink_secondary']}">張勛皓</tspan>
-    </text>
+    <text x="164" y="70" class="name" fill="{t['ink']}">Xunhaoz</text>
 
     <!-- Two-Line Domains (Crisp on Mobile) -->
     <text x="166" y="99" class="domain-line" fill="{t['ink_secondary']}">
@@ -296,7 +285,7 @@ def render_hero(theme_name: str, boar_layers: list[tuple[str, list[dict[str, str
     <!-- Quiet Personal Monospace Note -->
     <text x="166" y="148" class="mono-note" fill="{t['ink_muted']}">
       <tspan fill="{t['ink_faint']}">// </tspan>
-      <tspan>好想變電神 · building &amp; modeling </tspan>
+      <tspan>building systems &amp; quantitative models </tspan>
       <tspan class="cursor-blink" fill="{t['cobalt']}">▌</tspan>
     </text>
   </g>
@@ -312,8 +301,8 @@ def wrap_interest_svg(
     t: dict[str, str],
     idx: str,
     idx_color: str,
-    title_en: str,
-    title_zh: str,
+    title: str,
+    subtitle: str,
     meta: str,
     aria_title: str,
     aria_desc: str,
@@ -346,7 +335,7 @@ def wrap_interest_svg(
       font-weight: 700;
       letter-spacing: -0.25px;
     }}
-    .q-zh {{
+    .q-sub {{
       font-family: {FONT_SANS};
       font-size: 13.5px;
       font-weight: 500;
@@ -403,8 +392,8 @@ def wrap_interest_svg(
 
   <!-- Editorial Labels (Large, Mobile-Readable) -->
   <text x="10" y="168" class="q-idx" fill="{idx_color}">{idx}</text>
-  <text x="36" y="168" class="q-title" fill="{t['ink']}">{title_en}</text>
-  <text x="36" y="193" class="q-zh" fill="{t['ink_secondary']}">{title_zh}</text>
+  <text x="36" y="168" class="q-title" fill="{t['ink']}">{title}</text>
+  <text x="36" y="193" class="q-sub" fill="{t['ink_secondary']}">{subtitle}</text>
   <text x="36" y="216" class="q-meta" fill="{t['ink_muted']}">{meta}</text>
 </svg>
 """
@@ -482,8 +471,8 @@ def render_interest_01(theme_name: str) -> str:
         t=t,
         idx="01",
         idx_color=t["cobalt"],
-        title_en="Full-Stack Self-Hosting &amp; Systems",
-        title_zh="自己部署網頁前後端 · 系統架構設計",
+        title="Full-Stack Self-Hosting &amp; Systems",
+        subtitle="End-to-end web architecture &amp; deployment",
         meta="Frontend ↔ Backend · Proxy · Containers",
         aria_title="01 Full-Stack Self-Hosting and System Design",
         aria_desc="Open system topology diagram from Web UI through Edge Proxy to API, Worker, and Database.",
@@ -600,8 +589,8 @@ def render_interest_02(theme_name: str) -> str:
         t=t,
         idx="02",
         idx_color=t["teal"],
-        title_en="Machine Learning &amp; Deep Learning",
-        title_zh="機器學習 · 深度學習與表徵建模",
+        title="Machine Learning &amp; Deep Learning",
+        subtitle="Representation learning &amp; model training",
         meta="Neural Nets · Optimization · Inference",
         aria_title="02 Machine Learning and Deep Learning",
         aria_desc="Four-layer neural network graph paired with a gradient descent loss convergence curve.",
@@ -699,8 +688,8 @@ def render_interest_03(theme_name: str) -> str:
         t=t,
         idx="03",
         idx_color=t["amber"],
-        title_en="Finance, Econometrics &amp; Time Series",
-        title_zh="財務金融 · 計量經濟學 · 時間序列分析",
+        title="Finance, Econometrics &amp; Time Series",
+        subtitle="Empirical modeling, risk &amp; forecasting",
         meta="Asset Pricing · Causal · ARIMA · GARCH",
         aria_title="03 Finance, Econometrics and Time Series Analysis",
         aria_desc="Econometric time series chart with volatility ticks, fitted trend, and multi-band forecast confidence fan.",
@@ -773,8 +762,8 @@ def render_interest_04(theme_name: str) -> str:
         t=t,
         idx="04",
         idx_color=t["violet"],
-        title_en="Quantum Computing",
-        title_zh="量子計算 · 量子電路與演算法探索",
+        title="Quantum Computing",
+        subtitle="Quantum circuits &amp; algorithm design",
         meta="Qubits · Superposition · Entanglement",
         aria_title="04 Quantum Computing",
         aria_desc="Bloch sphere quantum state vector paired with a two-qubit Bell state quantum circuit.",

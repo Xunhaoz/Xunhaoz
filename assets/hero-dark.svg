@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 176" width="520" height="176" role="img" aria-labelledby="hr-d-title hr-d-desc">
-  <title id="hr-d-title">Xunhaoz · 張勛皓 — Systems, ML &amp; DL, Quantitative Finance &amp; Econometrics, Quantum Computing</title>
+  <title id="hr-d-title">Xunhaoz — Systems, ML &amp; DL, Quantitative Finance &amp; Econometrics, Quantum Computing</title>
   <desc id="hr-d-desc">Minimalist frameless GitHub profile hero with the Pixel Wild Boar mascot and domain overview.</desc>
   <defs>
     <radialGradient id="hr-d-boar-glow" cx="76" cy="84" r="68" gradientUnits="userSpaceOnUse">
@@ -21,30 +21,24 @@
   </defs>
   <style>
     .eyebrow {
-      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 1.4px;
     }
-    .name-en {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif;
-      font-size: 31px;
+    .name {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 33px;
       font-weight: 700;
-      letter-spacing: -0.6px;
-    }
-    .name-zh {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif;
-      font-size: 24px;
-      font-weight: 500;
-      letter-spacing: 0.3px;
+      letter-spacing: -0.7px;
     }
     .domain-line {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
       font-size: 14px;
       font-weight: 500;
     }
     .mono-note {
-      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       font-size: 12.5px;
       font-weight: 400;
     }
@@ -341,11 +335,7 @@
     <text x="180" y="31" class="eyebrow" fill="#94a3b8">XUNHAOZ · TAIPEI</text>
 
     <!-- Name -->
-    <text x="164" y="69">
-      <tspan class="name-en" fill="#f1f5f9">Xunhaoz</tspan>
-      <tspan dx="6" class="name-zh" fill="#2d3a4f">/</tspan>
-      <tspan dx="6" class="name-zh" fill="#cbd5e1">張勛皓</tspan>
-    </text>
+    <text x="164" y="70" class="name" fill="#f1f5f9">Xunhaoz</text>
 
     <!-- Two-Line Domains (Crisp on Mobile) -->
     <text x="166" y="99" class="domain-line" fill="#cbd5e1">
@@ -364,7 +354,7 @@
     <!-- Quiet Personal Monospace Note -->
     <text x="166" y="148" class="mono-note" fill="#94a3b8">
       <tspan fill="#72829a">// </tspan>
-      <tspan>好想變電神 · building &amp; modeling </tspan>
+      <tspan>building systems &amp; quantitative models </tspan>
       <tspan class="cursor-blink" fill="#60a5fa">▌</tspan>
     </text>
   </g>

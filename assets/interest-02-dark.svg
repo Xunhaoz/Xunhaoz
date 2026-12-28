@@ -15,35 +15,35 @@
   </defs>
   <style>
     .q-idx {
-      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.4px;
     }
     .q-title {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
       font-size: 16.5px;
       font-weight: 700;
       letter-spacing: -0.25px;
     }
-    .q-zh {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif;
+    .q-sub {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
       font-size: 13.5px;
       font-weight: 500;
     }
     .q-meta {
-      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       font-size: 11px;
       font-weight: 400;
     }
     .diag-label {
-      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.4px;
     }
     .math-note {
-      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       font-size: 11.5px;
       font-weight: 500;
     }
@@ -158,6 +158,6 @@
   <!-- Editorial Labels (Large, Mobile-Readable) -->
   <text x="10" y="168" class="q-idx" fill="#2dd4bf">02</text>
   <text x="36" y="168" class="q-title" fill="#f1f5f9">Machine Learning &amp; Deep Learning</text>
-  <text x="36" y="193" class="q-zh" fill="#cbd5e1">機器學習 · 深度學習與表徵建模</text>
+  <text x="36" y="193" class="q-sub" fill="#cbd5e1">Representation learning &amp; model training</text>
   <text x="36" y="216" class="q-meta" fill="#94a3b8">Neural Nets · Optimization · Inference</text>
 </svg>

@@ -18,35 +18,35 @@
   </defs>
   <style>
     .q-idx {
-      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.4px;
     }
     .q-title {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
       font-size: 16.5px;
       font-weight: 700;
       letter-spacing: -0.25px;
     }
-    .q-zh {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', Helvetica, Arial, sans-serif;
+    .q-sub {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
       font-size: 13.5px;
       font-weight: 500;
     }
     .q-meta {
-      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       font-size: 11px;
       font-weight: 400;
     }
     .diag-label {
-      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.4px;
     }
     .math-note {
-      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       font-size: 11.5px;
       font-weight: 500;
     }
@@ -132,6 +132,6 @@
   <!-- Editorial Labels (Large, Mobile-Readable) -->
   <text x="10" y="168" class="q-idx" fill="#5b5ce6">04</text>
   <text x="36" y="168" class="q-title" fill="#111827">Quantum Computing</text>
-  <text x="36" y="193" class="q-zh" fill="#334155">量子計算 · 量子電路與演算法探索</text>
+  <text x="36" y="193" class="q-sub" fill="#334155">Quantum circuits &amp; algorithm design</text>
   <text x="36" y="216" class="q-meta" fill="#526071">Qubits · Superposition · Entanglement</text>
 </svg>

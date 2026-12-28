@@ -38,12 +38,10 @@ VERSION_RE = re.compile(r"(daily-specimen-(?:dark|light)\.svg)(?:\?v=[A-Za-z0-9_
 TAIPEI_TZ = dt.timezone(dt.timedelta(hours=8))
 
 FONT_SANS = (
-    "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', "
-    "'PingFang TC', Helvetica, Arial, sans-serif"
+    "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 )
 FONT_MONO = (
-    "'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, "
-    "'Noto Sans TC', monospace"
+    "'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace"
 )
 
 THEMES: dict[str, dict[str, str]] = {
@@ -612,7 +610,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="violet",
         title="Bell State Entanglement",
         formula="|Φ⁺⟩ = (|00⟩ + |11⟩) / √2",
-        note="1024-shot 量子測量模擬：雙位元高度糾纏",
+        note="1024-shot readout of entangled qubits",
         plot_fn=plot_bell_state,
     ),
     Specimen(
@@ -621,7 +619,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="cobalt",
         title="AR(1) Stationary Process",
         formula="yₜ = φyₜ₋₁ + εₜ,  |φ| < 1",
-        note="平穩一階自回歸序列的均值回歸軌跡",
+        note="Stationary series reverting to its mean",
         plot_fn=plot_ar1_process,
     ),
     Specimen(
@@ -630,7 +628,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="teal",
         title="Scaled Dot-Product Attention",
         formula="softmax(QKᵀ / √dₖ) V",
-        note="除以 √dₖ 穩定梯度，動態分配語意權重",
+        note="√dₖ scaling stabilizes softmax weights",
         plot_fn=plot_attention_matrix,
     ),
     Specimen(
@@ -639,7 +637,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="amber",
         title="Markowitz Efficient Frontier",
         formula="min wᵀΣw   s.t.  wᵀμ = μ*",
-        note="相同預期報酬下風險最小的投資組合邊界",
+        note="Minimum risk for each expected return",
         plot_fn=plot_efficient_frontier,
     ),
     Specimen(
@@ -648,7 +646,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="amber",
         title="Ordinary Least Squares",
         formula="β̂ = (XᵀX)⁻¹ Xᵀy",
-        note="最小化殘差平方和的線性不偏估計量",
+        note="Unbiased fit minimizing squared residuals",
         plot_fn=plot_ols_regression,
     ),
     Specimen(
@@ -657,7 +655,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="cobalt",
         title="Consistent Hashing Ring",
         formula="node(k) = argmin h(k) ≤ h(n)",
-        note="節點擴縮時僅重新映射相鄰區段的鍵值",
+        note="Scaling nodes remaps only adjacent keys",
         plot_fn=plot_consistent_hashing,
     ),
     Specimen(
@@ -666,7 +664,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="violet",
         title="Grover Amplitude Amplification",
         formula="P(k) = sin²((2k + 1)θ)",
-        note="非結構化搜尋達成 O(√N) 二次量子加速",
+        note="O(√N) speedup for unstructured search",
         plot_fn=plot_grover_amplitude,
     ),
     Specimen(
@@ -675,7 +673,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="cobalt",
         title="GARCH(1,1) Volatility",
         formula="σₜ² = ω + αεₜ₋₁² + βσₜ₋₁²",
-        note="捕捉金融報酬序列的波動叢聚效應",
+        note="Models volatility clustering in returns",
         plot_fn=plot_garch_volatility,
     ),
     Specimen(
@@ -684,7 +682,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="teal",
         title="Bias–Variance Tradeoff",
         formula="E[err] = Bias² + Var + σ²",
-        note="模型複雜度與泛化誤差之間的黃金平衡",
+        note="Balancing complexity and generalization",
         plot_fn=plot_bias_variance,
     ),
     Specimen(
@@ -693,7 +691,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="amber",
         title="Black–Scholes Call Delta",
         formula="Δ = ∂C / ∂S = Φ(d₁)",
-        note="買權對標的價格變動的即時避險敏感度",
+        note="Call hedge sensitivity to spot price",
         plot_fn=plot_bs_delta,
     ),
     Specimen(
@@ -702,7 +700,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="teal",
         title="Cosine Annealing Schedule",
         formula="ηₜ = ηₘᵢₙ + ½Δη(1 + cos πt/T)",
-        note="平滑衰減學習率，幫助收斂至平坦極小值",
+        note="Smooth learning-rate decay to flat minima",
         plot_fn=plot_cosine_annealing,
     ),
     Specimen(
@@ -711,7 +709,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="cobalt",
         title="Kalman Filter Estimation",
         formula="x̂ₜ|ₜ = x̂ₜ|ₜ₋₁ + Kₜ(zₜ − Hx̂)",
-        note="從含雜訊觀測值中遞迴估計隱藏狀態",
+        note="Recursive state tracking from noisy data",
         plot_fn=plot_kalman_filter,
     ),
     Specimen(
@@ -720,7 +718,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="violet",
         title="Hadamard Superposition",
         formula="H|0⟩ = (|0⟩ + |1⟩) / √2",
-        note="將基底態映射至等機率疊加態的單閘轉換",
+        note="Maps a basis state to equal superposition",
         plot_fn=plot_hadamard_superposition,
     ),
     Specimen(
@@ -729,7 +727,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="amber",
         title="AR(1) ACF Geometric Decay",
         formula="ρ(k) = φᵏ   (lag k ≥ 1)",
-        note="平穩序列的自相關函數隨落後期指數衰減",
+        note="Exponential autocorrelation decay by lag",
         plot_fn=plot_acf_decay,
     ),
     Specimen(
@@ -738,7 +736,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="amber",
         title="Nelson–Siegel Yield Curve",
         formula="y(τ) = β₀ + β₁f₁(τ) + β₂f₂(τ)",
-        note="以水準、斜率與曲率刻畫債券利率期限結構",
+        note="Models yield level, slope, and curvature",
         plot_fn=plot_yield_curve,
     ),
     Specimen(
@@ -747,7 +745,7 @@ SPECIMENS: list[Specimen] = [
         accent_key="cobalt",
         title="Token Bucket Rate Limiter",
         formula="bₜ = min(B, bₜ₋₁ + rΔt) − cₜ",
-        note="限制平均速率的同時平滑吸收突發流量",
+        note="Caps average rate while absorbing bursts",
         plot_fn=plot_token_bucket,
     ),
 ]
@@ -832,7 +830,7 @@ def render_svg(
     }}
     .sp-note {{
       font-family: {FONT_SANS};
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 400;
     }}
     .plot-lbl {{
