@@ -27,9 +27,9 @@
 <!-- DAILY_SPECIMEN_START -->
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/daily-specimen-dark.svg?v=20261228" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/daily-specimen-light.svg?v=20261228" />
-    <img alt="Daily Specimen — Mathematical &amp; Systems Notebook" src="./assets/daily-specimen-light.svg?v=20261228" width="640" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/daily-specimen-dark.svg?v=20261229" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/daily-specimen-light.svg?v=20261229" />
+    <img alt="Daily Specimen — Mathematical &amp; Systems Notebook" src="./assets/daily-specimen-light.svg?v=20261229" width="640" />
   </picture>
 </p>
 <!-- DAILY_SPECIMEN_END -->
